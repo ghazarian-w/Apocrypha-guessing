@@ -4,7 +4,7 @@ import type { TranslationDict } from "../types";
 // missing key falls back to English automatically (see src/i18n/index.ts).
 export const fr: TranslationDict = {
   meta: {
-    title: `APOCRYPHA — Vraie religion ou pure invention ?`,
+    title: `APOCRYPHA — Vraie religion ou invention ?`,
     description: `Décidez si des dogmes, rituels et croyances mystérieux appartiennent à de vraies religions du monde ou ont été inventés de toutes pièces. Énoncés tirés au sort, jamais répétés.`,
   },
   common: {
@@ -17,14 +17,14 @@ export const fr: TranslationDict = {
   },
   header: {
     language: `Langue`,
-    homeTitle: `Retour au titre`,
+    homeTitle: `Revenir à l'accueil`,
     subtitle: `Canon ou Invention`,
     sessionLabel: `Session :`,
     poolLabel: `Paquet :`,
     remainingTitle: `Énoncés non vus restants dans votre session actuelle`,
     reset: `Réinitialiser`,
     resetTitle: `Réinitialiser les énoncés vus pour une session neuve`,
-    feedback: `Retour`,
+    feedback: `Retours`,
     feedbackTitle: `Envoyer un retour par e-mail`,
     myList: `Ma liste`,
     myListTitle: `Voir ou ajouter vos propres énoncés au paquet`,
@@ -32,7 +32,7 @@ export const fr: TranslationDict = {
   landing: {
     tagline: `Un jeu de vérité sacrée & de fabrication`,
     subtitle: `Vraie religion — ou pure invention ?`,
-    premise: `On vous présentera des dogmes, rituels et croyances mystérieux. Décidez lesquels appartiennent à de vraies religions du monde et lesquels ont été inventés de toutes pièces. Les énoncés sont tirés au sort et ne se répètent pas pendant votre session.`,
+    premise: `Lisez une courte description de dogmes, croyances et rituels mystérieux. Décidez lesquels appartiennent à de vraies religions du monde et lesquels ont été inventés de toutes pièces. Les énoncés sont tirés au sort et ne se répètent pas pendant votre session.`,
     archiveTitle: `Archive de la session active`,
     examined: `{seen} sur {total} examinés`,
     currentScore: `Score actuel :`,
@@ -44,17 +44,17 @@ export const fr: TranslationDict = {
     play10: `Jouer 10 énoncés`,
     playRemaining: `Jouer les {count} restants`,
     allRemaining: `Tous les restants ({count})`,
-    exhaustedNotice: `Vous avez examiné chaque énoncé de l'archive cette session !`,
-    noRepeats: `Pas de répétition par session`,
+    exhaustedNotice: `Vous avez examiné tous les énoncés de l'archive cette session !`,
+    noRepeats: `Pas de répétition dans une session`,
     fullRecap: `Récapitulatif complet des origines à la fin`,
     customize: `✦ Personnalisez votre propre liste`,
   },
   game: {
     claimOf: `Énoncé {current} sur {total}`,
-    streak: `{count} série`,
+    streak: `Combo : {count}`,
     roundScore: `Score du tour :`,
     endEarly: `Terminer`,
-    endEarlyTitle: `Terminer ce tour tôt et voir votre score & récapitulatif`,
+    endEarlyTitle: `Terminer ce tour et voir votre score & récapitulatif`,
     examine: `Examinez l'énoncé`,
     realReligionLabel: `RELIGION RÉELLE`,
     realReligionSub: `Dogme ou rite authentique`,
@@ -93,7 +93,7 @@ export const fr: TranslationDict = {
     filterMissed: `Manqués ({count})`,
     filterReal: `Réels ({count})`,
     filterInvented: `Inventés ({count})`,
-    noMissed: `Impressionnant — vous n'avez manqué aucun énoncé de ce jeu !`,
+    noMissed: `Impressionnant — vous n'avez manqué aucun énoncé dans ce jeu !`,
     noFilterMatch: `Aucun énoncé ne correspond à ce filtre.`,
     origin: `Origine : {source}`,
   },
@@ -112,7 +112,7 @@ export const fr: TranslationDict = {
     },
     scholarOfRites: {
       title: `Érudit des rites`,
-      subtitle: `Jugement aiguisé à travers les traditions du monde et les fabrications dorées.`,
+      subtitle: `Jugement aiguisé pour les traditions du monde et les fabrications dorées.`,
     },
     wanderingSeeker: {
       title: `Chercheur errant`,
@@ -164,7 +164,7 @@ export const fr: TranslationDict = {
     copyTitle: `Copier l'adresse dans le presse-papiers`,
     copied: `Copié`,
     openEmail: `Ouvrir dans l'appli mail`,
-    noMail: `Pas d'appli mail configurée ? Utilisez {copy} ci-dessus et collez-la dans votre boîte de réception.`,
+    noMail: `Pas d'appli mail configurée ? Utilisez {copy} ci-dessus et collez-le comme destinataire.`,
     close: `Fermer`,
     emailLabel: `Adresse e-mail de contact`,
   },
