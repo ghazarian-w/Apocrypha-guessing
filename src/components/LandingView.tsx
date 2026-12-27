@@ -2,6 +2,7 @@ import React from "react";
 import { Sparkles, Layers, RotateCcw, BookOpenCheck, ShieldCheck } from "lucide-react";
 import { CrestEmblem, GoldDivider, CardCorners } from "./Ornaments";
 import { RoundMode } from "../types/game";
+import { useI18n } from "../i18n/LanguageProvider";
 
 interface LandingViewProps {
   totalCount: number;
@@ -24,6 +25,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
   onViewSessionRecap,
   onOpenCurator,
 }) => {
+  const { t } = useI18n();
   const nextDrawCount = Math.min(10, unseenCount);
   const allExhausted = unseenCount === 0 && totalCount > 0;
   const seenCount = totalCount - unseenCount;
@@ -38,13 +40,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <div className="flex flex-col items-center">
           <CrestEmblem className="mb-5 h-16 w-16 drop-shadow-[0_0_24px_rgba(212,175,55,0.28)]" />
           <p className="font-display text-xs font-medium uppercase tracking-[0.35em] text-[#D4AF37]">
-            A Game of Sacred Truth &amp; Fabrication
+            {t("landing.tagline")}
           </p>
           <h1 className="font-display text-gold-gradient mt-3 text-4xl font-semibold tracking-[0.16em] sm:text-5xl">
             APOCRYPHA
           </h1>
           <p className="font-serif-quote mt-3 text-xl italic text-[#E7DFCE] sm:text-2xl">
-            Real Religion — or Pure Invention?
+            {t("landing.subtitle")}
           </p>
         </div>
 
@@ -52,20 +54,18 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
         {/* Concise premise */}
         <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#ACA599] sm:text-base">
-          You will be shown mysterious tenets, rituals, and beliefs. Decide which belong to real
-          world religions and which were invented out of thin air. Statements are drawn at random
-          and <span className="text-[#F5F0E6]">never repeat</span> during your session.
+          {t("landing.premise")}
         </p>
 
         {/* Session Progress Indicator (shown once player has seen at least 1 statement) */}
         {sessionAnswered > 0 && (
-          <div className="mx-auto mt-7 max-w-md rounded-xl border border-[#D4AF37]/20 bg-[#0E0E13]/90 p-4 text-left">
+          <div className="mx-auto mt-7 max-w-md rounded-xl border border-[#D4AF37]/20 bg-[#0E0E13]/90 p-4 text-start">
             <div className="flex items-center justify-between text-xs">
               <span className="font-display uppercase tracking-[0.18em] text-[#D4AF37]">
-                Active Session Archive
+                {t("landing.archiveTitle")}
               </span>
               <span className="tabular-nums text-[#9D978C]">
-                {seenCount} of {totalCount} examined
+                {t("landing.examined", { seen: seenCount, total: totalCount })}
               </span>
             </div>
 
@@ -78,7 +78,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[#9D978C]">
-                Current Score:{" "}
+                {t("landing.currentScore")}{" "}
                 <strong className="text-[#F5F0E6]">
                   {sessionCorrect} / {sessionAnswered}
                 </strong>{" "}
@@ -90,14 +90,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   onClick={onResetSession}
                   className="text-[#9D978C] transition hover:text-[#F5F0E6]"
                 >
-                  Reset Pool
+                  {t("landing.resetPool")}
                 </button>
                 <button
                   type="button"
                   onClick={onViewSessionRecap}
                   className="font-medium text-[#E8C96D] underline decoration-[#D4AF37]/40 underline-offset-4 transition hover:text-[#F7E39C]"
                 >
-                  View Session Recap →
+                  {t("landing.viewRecap")}
                 </button>
               </div>
             </div>
@@ -114,7 +114,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 className="btn-gold flex flex-1 items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-semibold tracking-wide"
               >
                 <RotateCcw className="h-4 w-4" />
-                <span>Reshuffle &amp; Play 10</span>
+                <span>{t("landing.reshufflePlay10")}</span>
               </button>
               {totalCount > 10 && (
                 <button
@@ -123,7 +123,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-[#15151C] px-6 py-4 text-sm font-semibold tracking-wide text-[#F1D37B] transition duration-200 hover:border-[#D4AF37] hover:bg-[#1C1C26]"
                 >
                   <Layers className="h-4 w-4" />
-                  <span>Full List ({totalCount})</span>
+                  <span>{t("landing.fullList", { count: totalCount })}</span>
                 </button>
               )}
             </>
@@ -139,9 +139,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 <span>
                   {nextDrawCount === 10
                     ? sessionAnswered > 0
-                      ? "Draw Next 10"
-                      : "Play 10 Statements"
-                    : `Play Remaining ${nextDrawCount}`}
+                      ? t("landing.drawNext10")
+                      : t("landing.play10")
+                    : t("landing.playRemaining", { count: nextDrawCount })}
                 </span>
               </button>
 
@@ -154,8 +154,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   <Layers className="h-4 w-4" />
                   <span>
                     {sessionAnswered > 0
-                      ? `All Remaining (${unseenCount})`
-                      : `Full List (${unseenCount})`}
+                      ? t("landing.allRemaining", { count: unseenCount })
+                      : t("landing.fullList", { count: unseenCount })}
                   </span>
                 </button>
               )}
@@ -166,7 +166,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         {/* Exhausted notice / Reset option */}
         {allExhausted && (
           <p className="mt-4 text-xs text-emerald-400/90">
-            You have examined every statement in the archive this session!
+            {t("landing.exhaustedNotice")}
           </p>
         )}
 
@@ -174,18 +174,18 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <div className="mt-9 grid grid-cols-1 gap-3 border-t border-[#D4AF37]/15 pt-7 text-xs text-[#9D978C] sm:grid-cols-3">
           <div className="flex items-center justify-center gap-2">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#D4AF37]/80" />
-            <span>No repeats per session</span>
+            <span>{t("landing.noRepeats")}</span>
           </div>
           <div className="flex items-center justify-center gap-2">
             <BookOpenCheck className="h-4 w-4 shrink-0 text-[#D4AF37]/80" />
-            <span>Full origin recap at end</span>
+            <span>{t("landing.fullRecap")}</span>
           </div>
           <button
             type="button"
             onClick={onOpenCurator}
             className="flex items-center justify-center gap-1.5 text-[#D4AF37]/90 transition hover:text-[#F7E39C]"
           >
-            <span>✦ Customize your own list</span>
+            <span>{t("landing.customize")}</span>
           </button>
         </div>
       </div>

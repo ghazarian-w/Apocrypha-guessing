@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { X, Mail, Copy, Check } from "lucide-react";
+import { useI18n } from "../i18n/LanguageProvider";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -7,13 +8,12 @@ interface ContactModalProps {
   onClose: () => void;
 }
 
-const FEEDBACK_SUBJECT = "Apocrypha Guessing — Feedback";
-
 export const ContactModal: React.FC<ContactModalProps> = ({
   isOpen,
   email,
   onClose,
 }) => {
+  const { t } = useI18n();
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -53,8 +53,8 @@ export const ContactModal: React.FC<ContactModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-[#9D978C] transition hover:bg-white/5 hover:text-[#F5F0E6]"
-          aria-label="Close"
+          className="absolute end-4 top-4 rounded-lg p-1.5 text-[#9D978C] transition hover:bg-white/5 hover:text-[#F5F0E6]"
+          aria-label={t("contact.close")}
         >
           <X className="h-5 w-5" />
         </button>
@@ -65,11 +65,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           id="contact-title"
           className="font-display text-lg font-semibold tracking-[0.18em] text-[#F1D37B] uppercase"
         >
-          Send Feedback
+          {t("contact.title")}
         </h2>
         <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-[#ACA499]">
-          Questions, corrections, or ideas for new statements? We would love to
-          hear from you.
+          {t("contact.body")}
         </p>
 
         {/* Email display with copy fallback */}
@@ -80,23 +79,23 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             value={email}
             onFocus={(e) => e.currentTarget.select()}
             className="min-w-0 flex-1 bg-transparent text-center text-sm font-medium tracking-wide text-[#F5F0E6] focus:outline-none"
-            aria-label="Contact email address"
+            aria-label={t("contact.emailLabel")}
           />
           <button
             type="button"
             onClick={copyToClipboard}
             className="flex shrink-0 items-center gap-1.5 rounded-lg border border-[#D4AF37]/30 bg-[#16161D] px-3 py-1.5 text-xs text-[#E8C96D] transition hover:border-[#D4AF37]/70 hover:bg-[#1E1E28]"
-            title="Copy address to clipboard"
+            title={t("contact.copyTitle")}
           >
             {copied ? (
               <>
                 <Check className="h-3.5 w-3.5 text-emerald-400" />
-                <span className="text-emerald-300">Copied</span>
+                <span className="text-emerald-300">{t("contact.copied")}</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" />
-                <span>Copy</span>
+                <span>{t("contact.copy")}</span>
               </>
             )}
           </button>
@@ -104,17 +103,15 @@ export const ContactModal: React.FC<ContactModalProps> = ({
 
         {/* Primary mailto action for users with a configured mail client */}
         <a
-          href={`mailto:${email}?subject=${encodeURIComponent(FEEDBACK_SUBJECT)}`}
+          href={`mailto:${email}?subject=${encodeURIComponent(t("contact.subject"))}`}
           className="btn-gold mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold tracking-wide"
         >
           <Mail className="h-4 w-4" />
-          Open in Email App
+          {t("contact.openEmail")}
         </a>
 
         <p className="mt-3 text-xs text-[#78736A]">
-          No mail app set up? Use{" "}
-          <span className="text-[#9D978C]">Copy</span> above and paste it into
-          your inbox.
+          {t("contact.noMail", { copy: t("contact.copy") })}
         </p>
       </div>
     </div>
