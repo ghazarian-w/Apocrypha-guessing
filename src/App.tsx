@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DEFAULT_STATEMENTS } from "./data/statements";
 import { AnswerRecord, GamePhase, RoundMode, Statement } from "./types/game";
 import { shuffleArray } from "./utils/shuffle";
+import { logGuess, logCustomStatement } from "./utils/telemetry";
 import { Header } from "./components/Header";
 import { LandingView } from "./components/LandingView";
 import { GameView } from "./components/GameView";
@@ -52,10 +53,10 @@ function loadDeck(): Statement[] {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        const valid = parsed.filter(isValidStatement);
-        if (valid.length > 0) {
-          return valid;
-        }
+        // An explicitly emptied deck (via "Empty List") persists as []; honor
+        // it instead of falling back to the defaults. First-time visitors
+        // have no stored deck at all and still get the defaults below.
+        return parsed.filter(isValidStatement);
       }
     }
   } catch {
@@ -216,6 +217,16 @@ function AppContent() {
     setSessionAnswers((prev) => [...prev, record]);
     setSeenIds((prev) => (prev.includes(activeStatement.id) ? prev : [...prev, activeStatement.id]));
 
+    // Anonymous server-side tally: how often this statement fools players.
+    logGuess({
+      statementId: activeStatement.id,
+      guessedReal,
+      isCorrect,
+      isReal: activeStatement.isReal,
+      isCustom: activeStatement.isCustom ?? false,
+      text: activeStatement.text,
+    });
+
     if (isCorrect) {
       const nextStreak = streak + 1;
       setStreak(nextStreak);
@@ -246,6 +257,8 @@ function AppContent() {
 
   const handleAddStatement = (newStatement: Statement) => {
     setStatements((prev) => [newStatement, ...prev]);
+    // Curiosity log: keep a server-side copy of entries players create.
+    logCustomStatement(newStatement);
   };
 
   const handleDeleteStatement = (id: string) => {
@@ -255,6 +268,22 @@ function AppContent() {
       return prev.filter((s) => s.id !== id);
     });
     setSeenIds((prev) => prev.filter((seenId) => seenId !== id));
+  };
+
+  const handleClearDeck = () => {
+    // Empty the whole deck so the player can build a game entirely from
+    // their own statements (instead of deleting hundreds one by one).
+    setStatements([]);
+    setSeenIds([]);
+    setSessionAnswers([]);
+    setRoundAnswers([]);
+    setRoundStatements([]);
+    setCurrentIndex(0);
+    setCurrentAnswer(null);
+    setStreak(0);
+    setRoundNumber(0);
+    setBestStreak(0);
+    setPhase("landing");
   };
 
   const handleRestoreDefaults = () => {
@@ -345,6 +374,7 @@ function AppContent() {
         onAddStatement={handleAddStatement}
         onDeleteStatement={handleDeleteStatement}
         onRestoreDefaults={handleRestoreDefaults}
+        onClearDeck={handleClearDeck}
       />
 
       <ContactModal

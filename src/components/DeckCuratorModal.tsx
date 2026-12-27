@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { X, Plus, Trash2, Eye, EyeOff, RotateCcw, Landmark, Feather } from "lucide-react";
+import { X, Plus, Trash2, Eye, EyeOff, RotateCcw, Landmark, Feather, Eraser } from "lucide-react";
 import { Statement } from "../types/game";
 import { getLocalizedStatement } from "../i18n";
 import { useI18n } from "../i18n/LanguageProvider";
@@ -12,6 +12,7 @@ interface DeckCuratorModalProps {
   onAddStatement: (statement: Statement) => void;
   onDeleteStatement: (id: string) => void;
   onRestoreDefaults: () => void;
+  onClearDeck: () => void;
 }
 
 export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
@@ -22,6 +23,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
   onAddStatement,
   onDeleteStatement,
   onRestoreDefaults,
+  onClearDeck,
 }) => {
   const { t, locale } = useI18n();
   const [tab, setTab] = useState<"add" | "list">("add");
@@ -32,8 +34,19 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
   const [originDetail, setOriginDetail] = useState("");
   const [showSpoilers, setShowSpoilers] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
+  const [confirmingEmpty, setConfirmingEmpty] = useState(false);
 
   if (!isOpen) return null;
+
+  const handleClose = () => {
+    setConfirmingEmpty(false);
+    onClose();
+  };
+
+  const handleEmptyDeck = () => {
+    setConfirmingEmpty(false);
+    onClearDeck();
+  };
 
   const realCount = statements.filter((s) => s.isReal).length;
   const inventedCount = statements.length - realCount;
@@ -95,7 +108,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             className="rounded-lg p-1.5 text-[#9D978C] transition hover:bg-white/5 hover:text-[#F5F0E6]"
             aria-label={t("contact.close")}
           >
@@ -265,7 +278,46 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                   <RotateCcw className="h-3.5 w-3.5" />
                   {t("curator.restoreDefault", { count: defaultCount })}
                 </button>
+
+                {confirmingEmpty ? (
+                  <span className="inline-flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-medium text-rose-300">
+                      {t("curator.emptyConfirm", { count: statements.length })}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleEmptyDeck}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/50 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
+                    >
+                      <Eraser className="h-3.5 w-3.5" />
+                      {t("curator.emptyListConfirm")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirmingEmpty(false)}
+                      className="inline-flex items-center rounded-lg border border-white/10 px-3 py-1.5 text-xs text-[#9D978C] transition hover:border-[#D4AF37]/40 hover:text-[#F5F0E6]"
+                    >
+                      {t("curator.keepList")}
+                    </button>
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingEmpty(true)}
+                    disabled={statements.length === 0}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-[#9D978C] transition hover:border-rose-500/50 hover:text-rose-300 disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-[#9D978C]"
+                  >
+                    <Eraser className="h-3.5 w-3.5" />
+                    {t("curator.emptyList")}
+                  </button>
+                )}
               </div>
+
+              {statements.length === 0 && (
+                <p className="rounded-xl border border-[#D4AF37]/20 bg-[#0E0E13] p-4 text-center text-sm text-[#9D978C]">
+                  {t("curator.listEmpty")}
+                </p>
+              )}
 
               <div className="space-y-2.5">
                 {statements.map((item) => {

@@ -19,5 +19,10 @@ export default defineConfig({
   server: {
     host: true,
     allowedHosts: true,
+    // In dev, forward logging calls to the API server (`npm run server`).
+    // In production the same-origin server/index.mjs handles /api/* itself.
+    proxy: {
+      "/api": "http://localhost:3001",
+    },
   },
 });
