@@ -2387,22 +2387,22 @@ export const frStatements: Record<string, StatementTranslation> = {
     eraOrRegion: "Coran 53:13–18 • Sahih al-Bukhari 3887",
     originDetail: "Connu sous le nom de Sidrat al-Muntaha (« le Lotus de la limite extrême »), la sourate an-Najm (53:14) le situe près du Jardin du Refuge. Les récits du hadith sur le Voyage nocturne (Sahih al-Bukhari 3887 ; Sahih Muslim 162) comparent ses fruits aux jarres d’argile de Hajar et ses feuilles aux oreilles d’éléphant, enveloppés d’un éclat indicible.",
   },
-  "fic-asimov-galactic-spirit": {
-    text: "Un clergé interstellaire influent entretient des réacteurs nucléaires et des machines de soin comme des mystères sacrés — récitant les procédures techniques telles des chants liturgiques en robe lumineuse — et enseigne que quiconque touche aux appareils bénis commet une grave hérésie.",
-    source: "Fondation (Isaac Asimov)",
-    eraOrRegion: "Science-fiction • 1951",
-    originDetail: "Religion fictive tirée du cycle « Fondation » d’Isaac Asimov (nouvelle « Les Maires »). La Fondation déguise sa technologie nucléaire avancée en « Église de l’Esprit galactique » (le scientisme) afin que les royaumes voisins dépendent de prêtres formés par elle pour leur énergie, sans comprendre la physique sous-jacente.",
-  },
   "fic-starwars-bomarr-monks": {
-    text: "Un ordre monastique austère enseigne que l’illumination exige de se détacher entièrement de toute sensation physique ; dès qu’un moine atteint une maîtrise spirituelle suffisante, son cerveau vivant est retiré chirurgicalement et placé dans un bocal de verre rempli de liquide nutritif, porté par des pattes mécaniques d’araignée.",
+    text: "Un ordre monastique austère enseigne que l’illumination exige de se détacher entièrement de toute sensation physique ; dès qu’un moine atteint une maîtrise spirituelle suffisante, son cerveau vivant est retiré chirurgicalement et placé dans un bocal de verre rempli de liquide nutritif.",
     source: "Star Wars (George Lucas / univers étendu)",
     eraOrRegion: "Science-fantasy • Le Retour du Jedi (1983)",
     originDetail: "Ordre fictif connu sous le nom de moines B’omarr dans « Star Wars : Le Retour du Jedi » (où leurs marcheurs mécaniques portant des cerveaux parcourent les couloirs du palais de Jabba, à l’origine un monastère B’omarr). En se séparant de leur corps, les moines pensaient pouvoir se consacrer entièrement à la contemplation pure.",
   },
-  "fic-hyperion-cruciform": {
-    text: "Une congrégation isolée vit avec de petits organismes en forme de croix définitivement fusionnés dans la poitrine ; chaque fois qu’un membre meurt, le parasite ressuscite douloureusement le corps en quelques jours, effaçant peu à peu les souvenirs et désirs individuels jusqu’à ce que tous partagent la même dévotion calme et uniforme.",
-    source: "Hypérion (Dan Simmons)",
-    eraOrRegion: "Science-fiction • 1989",
-    originDetail: "Croyance et phénomène biologique fictifs du roman « Hypérion » de Dan Simmons (le récit du prêtre). La tribu isolée des Bikuras porte des parasites symbiotiques appelés cruciformes, offrant une résurrection physique sans fin au prix d’une dégradation progressive de l’identité, de l’intellect et de l’individualité.",
+  "inv-end-announcer-frogs": {
+    text: "À la fin des temps, les grenouilles vont soudainement se mettre à parler et annoncer les noms des gens les plus proches qui iront dans la vie après la mort. Le reste va simplement cesser d'exister. Pour cela, les grenouilles et autres amphibiens doivent être considérés comme sacrés.",
+    source: "Invention du créateur",
+    eraOrRegion: "Invention originale",
+    originDetail: "Inventé pour ce jeu. Référence aux trompettes de l'Apocalypse et à d'autres mythes de la fin des temps.",
+  },
+  "inv-sexual-entertainment-sim": {
+    text: "Il faut accorder au sexe le plus d'importance possible et le pratiquer de la manière la plus tape-à-l’œil imaginable. Parce que nous sommes dans une simulation créée par des êtres qui nous ressemblent physiquement pour leur plaisir voyeur et pourrait nous attirer leurs faveurs.",
+    source: "Invention du créateur",
+    eraOrRegion: "Invention originale",
+    originDetail: "Inventé pour ce jeu. Joue sur l'idée d'un univers simulé en en faisant juste de la pornographie alienne.",
   },
 };

@@ -3410,7 +3410,7 @@ export const DEFAULT_STATEMENTS: Statement[] = [
   },
   {
     id: "inv-sim-coincidence-coin",
-    text: "A coincidence noticed three times in one day is a seam in the world, and to avoid offending its keeper, the faithful must drop a coin into running water and say aloud that they saw nothing.",
+    text: "A coincidence noticed three times in one day is a glitch in the world, and to avoid offending its keeper, the faithful must drop a coin into running water and say aloud that they saw nothing.",
     isReal: false,
     source: "Creator's Invention",
     eraOrRegion: "Original Apocrypha",
@@ -3453,7 +3453,6 @@ export const DEFAULT_STATEMENTS: Statement[] = [
     originDetail:
       "Fabricated for this game. Plays on real Books of Life and undersea underworlds, giving them an invented 'backup copy' twist and a shoreline naming rite.",
   },
-  // --- ADDITIONAL ISLAMIC TRADITIONS & FICTIONAL RELIGIONS (BRINGING DECK TO 200 REAL / 200 INVENTED) ---
   {
     id: "real-islam-dajjal",
     text: "Near the end of time, a one-eyed deceiver bearing the word 'disbeliever' written between his eyes will sweep across the earth performing false wonders, carrying both a garden and a fire—yet those cast into his fire will find cool water, while his garden will turn out to be torment.",
@@ -3555,7 +3554,7 @@ export const DEFAULT_STATEMENTS: Statement[] = [
   },
   {
     id: "real-islam-solomon-ant",
-    text: "An ancient prophet-king could command the very winds to carry him across vast distances, employ invisible fire-born spirits to construct great monuments, and understand the speech of birds and insects—once smiling with amusement when he overheard an ant warning its colony of his approaching army.",
+    text: "An ancient prophet could command the very winds to carry him across vast distances, employ invisible fire-born spirits to construct great monuments, and understand the speech of birds and insects—once smiling with amusement when he overheard an ant warning its colony of his approaching army.",
     isReal: true,
     source: "Islamic Tradition",
     eraOrRegion: "Qur'an 27:16–19 & 34:12–13",
@@ -3581,17 +3580,8 @@ export const DEFAULT_STATEMENTS: Statement[] = [
       "Known as Sidrat al-Muntaha ('the Lote Tree of the Utmost Boundary'), Surah an-Najm (53:14) places it near the Garden of Refuge. Hadith accounts of the Night Journey (Sahih al-Bukhari 3887; Sahih Muslim 162) describe its fruits as large as the clay jars of Hajar and its leaves as vast as the ears of elephants, shrouded in indescribable radiance.",
   },
   {
-    id: "fic-asimov-galactic-spirit",
-    text: "An influential interstellar priesthood maintains nuclear power reactors and healing machines as sacred mysteries—reciting technical operating sequences like liturgical chants while wearing luminous robes—and teaches that anyone tampering with the blessed devices commits grave heresy.",
-    isReal: false,
-    source: "Foundation (Isaac Asimov)",
-    eraOrRegion: "Science Fiction • 1951",
-    originDetail:
-      "Fictional religion from Isaac Asimov's 'Foundation' (specifically the story 'The Mayors'). The Foundation disguises its superior nuclear technology as the 'Church of the Galactic Spirit' (Scientism) so neighboring kingdoms rely on Foundation-trained priests for power without understanding the underlying physics.",
-  },
-  {
     id: "fic-starwars-bomarr-monks",
-    text: "An austere monastic order teaches that enlightenment requires severing oneself entirely from physical sensation; once a monk reaches sufficient spiritual mastery, their living brain is surgically removed and placed in a nutrient-filled glass jar carried about on spider-like mechanical legs.",
+    text: "An austere monastic order teaches that enlightenment requires severing oneself entirely from physical sensation; once a monk reaches sufficient spiritual mastery, their living brain is surgically removed and placed in a nutrient-filled glass jar",
     isReal: false,
     source: "Star Wars (George Lucas / Expanded Lore)",
     eraOrRegion: "Science Fantasy • Return of the Jedi (1983)",
@@ -3599,12 +3589,21 @@ export const DEFAULT_STATEMENTS: Statement[] = [
       "Fictional order known as the B'omarr Monks from 'Star Wars: Return of the Jedi' (where their roaming brain-walkers appear in the corridors of Jabba's palace, originally built as a B'omarr monastery). By discarding their bodies, the monks believed they could focus purely on higher contemplation.",
   },
   {
-    id: "fic-hyperion-cruciform",
-    text: "A secluded congregation lives with small cross-shaped organisms permanently fused into their chests; whenever a member dies, the parasite painfully resurrects the body within days, gradually erasing individual memories and desires until everyone shares the same quiet, uniform devotion.",
+    id: "inv-end-announcer-frogs",
+    text: "In the end times, frogs will suddenly all start to speak and announce the names of the closest people that will go into the afterlife. The rest will simply cease to exist. As such, frogs and toads are to be considered sacred.",
     isReal: false,
-    source: "Hyperion (Dan Simmons)",
-    eraOrRegion: "Science Fiction • 1989",
+    source: "Creator's Invention",
+    eraOrRegion: "Original Apocrypha",
     originDetail:
-      "Fictional belief and biological phenomenon from Dan Simmons' novel 'Hyperion' (the Priest's Tale). The isolated Bikura tribe carries symbiotic parasites called Cruciforms that grant endless physical resurrection at the cost of steadily degrading identity, intellect, and individuality.",
+      "Fabricated for this game. Plays on the trumpets of the apocalypse and other end of times myths.",
+  },
+  {
+    id: "inv-sexual-entertainment-sim",
+    text: "The most important activity is sex and it has to be as entertaining to watch as possible, even without any witnesses or recording. Because we are in a simulation created by beings physically similar to us for their voyeuristic pleasure and might bring their favors.",
+    isReal: false,
+    source: "Creator's Invention",
+    eraOrRegion: "Original Apocrypha",
+    originDetail:
+      "Fabricated for this game. Rifs on the idea of a simulated universe by making it basically just alien porn.",
   },
 ];
