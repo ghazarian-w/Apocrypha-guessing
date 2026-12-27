@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { AnswerRecord, RoundMode } from "../types/game";
 import { getScoreRank } from "../utils/shuffle";
+import { getLocalizedStatement } from "../i18n";
+import { useI18n } from "../i18n/LanguageProvider";
 import { CardCorners, GoldDivider } from "./Ornaments";
 
 interface RecapViewProps {
@@ -36,6 +38,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
   onStartRound,
   onResetSession,
 }) => {
+  const { t, locale } = useI18n();
   const hasMultipleRounds = sessionAnswers.length > lastRoundAnswers.length && lastRoundAnswers.length > 0;
   const [scope, setScope] = useState<RecapScope>(lastRoundAnswers.length > 0 ? "round" : "session");
   const [filter, setFilter] = useState<RecapFilter>("all");
@@ -80,7 +83,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
     }
   }, [activeAnswers, filter]);
 
-  const rank = getScoreRank(stats.correct, stats.total);
+  const rankId = getScoreRank(stats.correct, stats.total);
   const nextDrawCount = Math.min(10, unseenCount);
   const allDone = unseenCount === 0 && totalDeckCount > 0;
 
@@ -96,10 +99,10 @@ export const RecapView: React.FC<RecapViewProps> = ({
           {allDone ? <Trophy className="h-3.5 w-3.5" /> : <Award className="h-3.5 w-3.5" />}
           <span>
             {allDone
-              ? "Full Archive Complete"
+              ? t("recap.fullArchive")
               : scope === "round"
-              ? "Round Complete"
-              : "Session Archive"}
+              ? t("recap.roundComplete")
+              : t("recap.sessionArchive")}
           </span>
         </div>
 
@@ -116,7 +119,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
                     : "text-[#9D978C] hover:text-[#F5F0E6]"
                 }`}
               >
-                This Round ({lastRoundAnswers.length})
+                {t("recap.thisRound", { count: lastRoundAnswers.length })}
               </button>
               <button
                 type="button"
@@ -127,7 +130,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
                     : "text-[#9D978C] hover:text-[#F5F0E6]"
                 }`}
               >
-                Entire Session ({sessionAnswers.length})
+                {t("recap.entireSession", { count: sessionAnswers.length })}
               </button>
             </div>
           </div>
@@ -143,12 +146,14 @@ export const RecapView: React.FC<RecapViewProps> = ({
             </span>
           </div>
           <p className="mt-1.5 text-sm font-medium tracking-[0.18em] text-[#D4AF37] uppercase">
-            {stats.pct}% Accuracy
+            {t("recap.accuracy", { pct: stats.pct })}
           </p>
           <h2 className="font-serif-quote mt-3 text-3xl font-semibold text-[#F5F0E6]">
-            {rank.title}
+            {t(`ranks.${rankId}.title`)}
           </h2>
-          <p className="mt-1.5 max-w-lg text-sm text-[#ACA599]">{rank.subtitle}</p>
+          <p className="mt-1.5 max-w-lg text-sm text-[#ACA599]">
+            {t(`ranks.${rankId}.subtitle`)}
+          </p>
         </div>
 
         {/* Stat Breakdown Tiles */}
@@ -156,7 +161,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
           <div className="rounded-xl border border-[#D4AF37]/18 bg-[#0E0E13] px-4 py-3.5">
             <div className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#9D978C]">
               <Landmark className="h-3.5 w-3.5 text-[#D4AF37]" />
-              <span>Real Religions</span>
+              <span>{t("recap.realReligions")}</span>
             </div>
             <p className="mt-1.5 text-lg font-semibold tabular-nums text-[#F5F0E6]">
               {stats.realCorrect} <span className="text-sm text-[#9D978C]">/ {stats.realTotal}</span>
@@ -166,7 +171,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
           <div className="rounded-xl border border-[#D4AF37]/18 bg-[#0E0E13] px-4 py-3.5">
             <div className="flex items-center justify-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#9D978C]">
               <Feather className="h-3.5 w-3.5 text-[#D4AF37]" />
-              <span>Inventions Caught</span>
+              <span>{t("recap.inventionsCaught")}</span>
             </div>
             <p className="mt-1.5 text-lg font-semibold tabular-nums text-[#F5F0E6]">
               {stats.inventedCorrect}{" "}
@@ -176,7 +181,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
 
           <div className="rounded-xl border border-[#D4AF37]/18 bg-[#0E0E13] px-4 py-3.5">
             <div className="text-xs uppercase tracking-[0.14em] text-[#9D978C]">
-              {hasMultipleRounds ? "Session Total" : "Best Streak"}
+              {hasMultipleRounds ? t("recap.sessionTotal") : t("recap.bestStreak")}
             </div>
             <p className="mt-1.5 text-lg font-semibold tabular-nums text-[#F1D37B]">
               {hasMultipleRounds ? (
@@ -185,7 +190,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
                   <span className="text-sm text-[#9D978C]">/ {sessionAnswers.length}</span>
                 </>
               ) : (
-                `${bestStreak} in a row`
+                t("recap.inARow", { count: bestStreak })
               )}
             </p>
           </div>
@@ -202,7 +207,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
               className="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-semibold tracking-wide sm:w-auto"
             >
               <RotateCcw className="h-4 w-4" />
-              <span>Reset Session &amp; Play 10 Fresh</span>
+              <span>{t("recap.resetSessionFresh")}</span>
             </button>
           ) : (
             <>
@@ -214,8 +219,8 @@ export const RecapView: React.FC<RecapViewProps> = ({
                 <Sparkles className="h-4 w-4" />
                 <span>
                   {nextDrawCount === 10
-                    ? "Try Again — Next 10 Unseen"
-                    : `Finish Last ${nextDrawCount} Unseen`}
+                    ? t("recap.tryAgain")
+                    : t("recap.finishLast", { count: nextDrawCount })}
                 </span>
               </button>
 
@@ -226,7 +231,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
                   className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-[#15151C] px-6 py-3.5 text-sm font-semibold text-[#F1D37B] transition hover:border-[#D4AF37] hover:bg-[#1D1D28] sm:w-auto"
                 >
                   <Layers className="h-4 w-4" />
-                  <span>Play All {unseenCount} Remaining</span>
+                  <span>{t("recap.playAllRemaining", { count: unseenCount })}</span>
                 </button>
               )}
             </>
@@ -237,19 +242,19 @@ export const RecapView: React.FC<RecapViewProps> = ({
               type="button"
               onClick={onResetSession}
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-transparent px-4 py-3.5 text-xs font-medium text-[#9D978C] transition hover:border-[#D4AF37]/40 hover:text-[#F5F0E6] sm:w-auto"
-              title="Clear session memory so all statements can appear again"
+              title={t("recap.resetPoolTitle")}
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              <span>Reset Pool</span>
+              <span>{t("recap.resetPool")}</span>
             </button>
           )}
         </div>
 
         {!allDone && (
           <p className="mt-3.5 text-xs text-[#9D978C]">
-            <strong className="text-[#E8C96D]">{unseenCount}</strong> unseen{" "}
-            {unseenCount === 1 ? "statement remains" : "statements remain"} in this session — no
-            claim you&apos;ve seen will repeat.
+            {unseenCount === 1
+              ? t("recap.unseenRemainOne", { count: unseenCount })
+              : t("recap.unseenRemainMany", { count: unseenCount })}
           </p>
         )}
       </section>
@@ -259,10 +264,10 @@ export const RecapView: React.FC<RecapViewProps> = ({
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-display text-xs uppercase tracking-[0.26em] text-[#D4AF37]">
-              Origin Codex
+              {t("recap.originCodex")}
             </p>
             <h3 className="font-serif-quote mt-1 text-2xl font-semibold text-[#F5F0E6] sm:text-3xl">
-              Where Every Claim Came From
+              {t("recap.whereFrom")}
             </h3>
           </div>
 
@@ -270,10 +275,10 @@ export const RecapView: React.FC<RecapViewProps> = ({
           <div className="flex flex-wrap gap-1.5">
             {(
               [
-                { id: "all", label: `All (${stats.total})` },
-                { id: "missed", label: `Missed (${stats.missedCount})` },
-                { id: "real", label: `Real (${stats.realTotal})` },
-                { id: "invented", label: `Invented (${stats.inventedTotal})` },
+                { id: "all", label: t("recap.filterAll", { count: stats.total }) },
+                { id: "missed", label: t("recap.filterMissed", { count: stats.missedCount }) },
+                { id: "real", label: t("recap.filterReal", { count: stats.realTotal }) },
+                { id: "invented", label: t("recap.filterInvented", { count: stats.inventedTotal }) },
               ] as { id: RecapFilter; label: string }[]
             ).map((pill) => (
               <button
@@ -295,13 +300,14 @@ export const RecapView: React.FC<RecapViewProps> = ({
         {filteredAnswers.length === 0 ? (
           <div className="rounded-2xl border border-[#D4AF37]/15 bg-[#121217] p-8 text-center text-sm text-[#9D978C]">
             {filter === "missed"
-              ? "Impressive — you didn't miss a single claim in this set!"
-              : "No claims match this filter."}
+              ? t("recap.noMissed")
+              : t("recap.noFilterMatch")}
           </div>
         ) : (
           <div className="space-y-4">
             {filteredAnswers.map((record, idx) => {
               const { statement, guessedReal, isCorrect } = record;
+              const s = getLocalizedStatement(statement, locale);
               return (
                 <article
                   key={`${statement.id}-${idx}`}
@@ -311,15 +317,15 @@ export const RecapView: React.FC<RecapViewProps> = ({
                       : "border-rose-500/25 hover:border-rose-500/45"
                   }`}
                 >
-                  {/* Colored left edge accent bar */}
+                  {/* Colored edge accent bar (logical inset so it flips with RTL) */}
                   <span
-                    className={`absolute top-0 bottom-0 left-0 w-1 ${
+                    className={`absolute top-0 bottom-0 start-0 w-1 ${
                       isCorrect ? "bg-emerald-400" : "bg-rose-500"
                     }`}
                     aria-hidden="true"
                   />
 
-                  <div className="pl-2">
+                  <div className="ps-2">
                     {/* Top Verdict Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -335,7 +341,7 @@ export const RecapView: React.FC<RecapViewProps> = ({
                           ) : (
                             <XCircle className="h-3.5 w-3.5" />
                           )}
-                          {isCorrect ? "Correct" : "Missed"}
+                          {isCorrect ? t("common.correct") : t("common.missed")}
                         </span>
 
                         <span
@@ -350,35 +356,35 @@ export const RecapView: React.FC<RecapViewProps> = ({
                           ) : (
                             <Feather className="h-3 w-3" />
                           )}
-                          {statement.isReal ? "Real Religion" : "Invented"}
+                          {statement.isReal ? t("common.realReligion") : t("common.invented")}
                         </span>
                       </div>
 
                       <span className="text-xs text-[#9D978C]">
-                        You guessed:{" "}
+                        {t("common.youGuessed")}{" "}
                         <strong className={isCorrect ? "text-emerald-300" : "text-rose-300"}>
-                          {guessedReal ? "Real Religion" : "Invented"}
+                          {guessedReal ? t("common.realReligion") : t("common.invented")}
                         </strong>
                       </span>
                     </div>
 
                     {/* Statement Text */}
                     <p className="font-serif-quote mt-3.5 text-xl leading-snug text-[#F5F0E6] sm:text-[1.35rem]">
-                      “{statement.text}”
+                      “{s.text}”
                     </p>
 
                     {/* Origin Explanation Box */}
                     <div className="mt-4 rounded-xl border border-[#D4AF37]/15 bg-[#0C0C10] p-4">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <span className="font-display text-xs font-semibold tracking-[0.14em] text-[#F1D37B] uppercase">
-                          Origin: {statement.source}
+                          {t("recap.origin", { source: s.source })}
                         </span>
                         <span className="text-[11px] uppercase tracking-[0.14em] text-[#8A847A]">
-                          {statement.eraOrRegion}
+                          {s.eraOrRegion}
                         </span>
                       </div>
                       <p className="mt-2 text-sm leading-relaxed text-[#CFC8BC]">
-                        {statement.originDetail}
+                        {s.originDetail}
                       </p>
                     </div>
                   </div>

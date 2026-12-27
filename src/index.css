@@ -43,6 +43,58 @@
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* RTL locales use system fonts with native Arabic/Hebrew glyph coverage and
+   mirror directional icons. Logical layout utilities handle the rest. */
+html[dir="rtl"] body {
+  font-family: "Noto Sans Arabic", "Noto Sans Hebrew", "Segoe UI", Tahoma, sans-serif;
+}
+
+html[dir="rtl"] .font-display,
+html[dir="rtl"] .font-serif-quote {
+  font-family: "Noto Naskh Arabic", "Noto Serif Hebrew", Georgia, serif;
+}
+
+html[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* Logical corner positions keep the manuscript frame mirrored in RTL locales. */
+.card-corner {
+  position: absolute;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-style: solid;
+  border-width: 0;
+}
+
+.card-corner-top-start {
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  border-top-width: 1px;
+  border-inline-start-width: 1px;
+}
+
+.card-corner-top-end {
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+  border-top-width: 1px;
+  border-inline-end-width: 1px;
+}
+
+.card-corner-bottom-start {
+  bottom: 0.75rem;
+  inset-inline-start: 0.75rem;
+  border-bottom-width: 1px;
+  border-inline-start-width: 1px;
+}
+
+.card-corner-bottom-end {
+  bottom: 0.75rem;
+  inset-inline-end: 0.75rem;
+  border-bottom-width: 1px;
+  border-inline-end-width: 1px;
+}
+
 /* Gold metallic text gradient */
 .text-gold-gradient {
   background: linear-gradient(135deg, #f7e39c 0%, #d4af37 48%, #a68223 100%);

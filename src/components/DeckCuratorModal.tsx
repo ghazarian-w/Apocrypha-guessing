@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { X, Plus, Trash2, Eye, EyeOff, RotateCcw, Landmark, Feather } from "lucide-react";
 import { Statement } from "../types/game";
+import { getLocalizedStatement } from "../i18n";
+import { useI18n } from "../i18n/LanguageProvider";
 
 interface DeckCuratorModalProps {
   isOpen: boolean;
@@ -21,6 +23,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
   onDeleteStatement,
   onRestoreDefaults,
 }) => {
+  const { t, locale } = useI18n();
   const [tab, setTab] = useState<"add" | "list">("add");
   const [text, setText] = useState("");
   const [isReal, setIsReal] = useState<boolean>(false);
@@ -78,17 +81,21 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
               id="curator-title"
               className="font-display text-base font-semibold tracking-[0.18em] text-[#F1D37B] uppercase"
             >
-              Curate Statement List
+              {t("curator.title")}
             </h2>
             <p className="mt-0.5 text-xs text-[#9D978C]">
-              {statements.length} total • {realCount} Real Religions • {inventedCount} Invented
+              {t("curator.counts", {
+                total: statements.length,
+                real: realCount,
+                invented: inventedCount,
+              })}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="rounded-lg p-1.5 text-[#9D978C] transition hover:bg-white/5 hover:text-[#F5F0E6]"
-            aria-label="Close modal"
+            aria-label={t("contact.close")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -105,7 +112,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                 : "border-transparent text-[#9D978C] hover:text-[#F5F0E6]"
             }`}
           >
-            + Add Your Statement
+            {t("curator.addTab")}
           </button>
           <button
             type="button"
@@ -116,7 +123,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                 : "border-transparent text-[#9D978C] hover:text-[#F5F0E6]"
             }`}
           >
-            All Statements ({statements.length})
+            {t("curator.allTab", { count: statements.length })}
           </button>
         </div>
 
@@ -126,21 +133,21 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-[#D4AF37]">
-                  Statement Claim *
+                  {t("curator.claimLabel")}
                 </label>
                 <textarea
                   required
                   rows={3}
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  placeholder="Write the religious tenet, ritual, or invented belief players will judge..."
+                  placeholder={t("curator.claimPlaceholder")}
                   className="w-full rounded-xl border border-[#D4AF37]/25 bg-[#0C0C10] px-4 py-3 text-sm text-[#F5F0E6] placeholder-[#6A655D] focus:border-[#D4AF37] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label className="mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-[#D4AF37]">
-                  Truth Verdict *
+                  {t("curator.verdictLabel")}
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   <button
@@ -153,7 +160,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                     }`}
                   >
                     <Landmark className="h-4 w-4" />
-                    Real Religion
+                    {t("common.realReligion")}
                   </button>
                   <button
                     type="button"
@@ -165,7 +172,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                     }`}
                   >
                     <Feather className="h-4 w-4" />
-                    Invented
+                    {t("common.invented")}
                   </button>
                 </div>
               </div>
@@ -173,25 +180,31 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-[#9D978C]">
-                    {isReal ? "Religion / Tradition" : "Label (Optional)"}
+                    {isReal ? t("curator.religionTradition") : t("curator.labelOptional")}
                   </label>
                   <input
                     type="text"
                     value={source}
                     onChange={(e) => setSource(e.target.value)}
-                    placeholder={isReal ? "e.g. Shinto, Jainism, Norse..." : "Creator's Invention"}
+                    placeholder={
+                      isReal
+                        ? t("curator.religionPlaceholder")
+                        : t("curator.inventionSourcePlaceholder")
+                    }
                     className="w-full rounded-xl border border-[#D4AF37]/20 bg-[#0C0C10] px-3.5 py-2.5 text-sm text-[#F5F0E6] placeholder-[#6A655D] focus:border-[#D4AF37] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-[#9D978C]">
-                    Era / Region (Optional)
+                    {t("curator.eraRegion")}
                   </label>
                   <input
                     type="text"
                     value={eraOrRegion}
                     onChange={(e) => setEraOrRegion(e.target.value)}
-                    placeholder={isReal ? "e.g. Ancient Greece • 4th c. BCE" : "Original Apocrypha"}
+                    placeholder={
+                      isReal ? t("curator.eraPlaceholder") : t("curator.inventionEraPlaceholder")
+                    }
                     className="w-full rounded-xl border border-[#D4AF37]/20 bg-[#0C0C10] px-3.5 py-2.5 text-sm text-[#F5F0E6] placeholder-[#6A655D] focus:border-[#D4AF37] focus:outline-none"
                   />
                 </div>
@@ -199,13 +212,13 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
 
               <div>
                 <label className="mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-[#9D978C]">
-                  Recap Origin Explanation
+                  {t("curator.recapLabel")}
                 </label>
                 <textarea
                   rows={2}
                   value={originDetail}
                   onChange={(e) => setOriginDetail(e.target.value)}
-                  placeholder="Explain where this claim comes from (shown to players after guessing and in the end recap)..."
+                  placeholder={t("curator.recapPlaceholder")}
                   className="w-full rounded-xl border border-[#D4AF37]/20 bg-[#0C0C10] px-4 py-2.5 text-sm text-[#F5F0E6] placeholder-[#6A655D] focus:border-[#D4AF37] focus:outline-none"
                 />
               </div>
@@ -213,11 +226,11 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
               <div className="flex items-center justify-between pt-2">
                 {justAdded ? (
                   <span className="text-xs font-medium text-emerald-400">
-                    ✓ Added to your active statement pool!
+                    {t("curator.justAdded")}
                   </span>
                 ) : (
                   <span className="text-xs text-[#8A847A]">
-                    Saved locally in your browser automatically.
+                    {t("curator.savedLocally")}
                   </span>
                 )}
 
@@ -226,7 +239,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                   className="btn-gold inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
                 >
                   <Plus className="h-4 w-4" />
-                  Add to Pool
+                  {t("curator.addToPool")}
                 </button>
               </div>
             </form>
@@ -239,7 +252,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4AF37]/25 bg-[#0D0D12] px-3 py-1.5 text-xs text-[#E8C96D] transition hover:border-[#D4AF37]/60"
                 >
                   {showSpoilers ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                  {showSpoilers ? "Hide Answers" : "Reveal Answers (Spoilers)"}
+                  {showSpoilers ? t("curator.hideAnswers") : t("curator.revealAnswers")}
                 </button>
 
                 <button
@@ -248,54 +261,58 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-[#9D978C] transition hover:border-[#D4AF37]/40 hover:text-[#F5F0E6]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  Restore Default {defaultCount}
+                  {t("curator.restoreDefault", { count: defaultCount })}
                 </button>
               </div>
 
               <div className="space-y-2.5">
-                {statements.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-[#D4AF37]/15 bg-[#0E0E13] p-3.5"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm leading-snug text-[#ECE6DA]">{item.text}</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
-                        {showSpoilers ? (
-                          <>
-                            <span
-                              className={`rounded-full px-2 py-0.5 font-medium ${
-                                item.isReal
-                                  ? "bg-emerald-500/15 text-emerald-300"
-                                  : "bg-[#D4AF37]/15 text-[#F1D37B]"
-                              }`}
-                            >
-                              {item.isReal ? "Real Religion" : "Invented"}
-                            </span>
-                            <span className="text-[#9D978C]">{item.source}</span>
-                          </>
-                        ) : (
-                          <span className="text-[#78736A] italic">Answer hidden</span>
-                        )}
-                        {item.isCustom && (
-                          <span className="rounded-full border border-[#D4AF37]/30 px-2 py-0.5 text-[#D4AF37]">
-                            Custom
-                          </span>
-                        )}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onDeleteStatement(item.id)}
-                      disabled={statements.length <= 1}
-                      className="shrink-0 rounded-lg p-1.5 text-[#78736A] transition hover:bg-rose-500/15 hover:text-rose-400 disabled:opacity-30"
-                      title="Remove statement from deck"
+                {statements.map((item) => {
+                  const s = getLocalizedStatement(item, locale);
+                  return (
+                    <div
+                      key={item.id}
+                      className="flex items-start justify-between gap-3 rounded-xl border border-[#D4AF37]/15 bg-[#0E0E13] p-3.5"
                     >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                ))}
+                      <div className="min-w-0 flex-1 text-start">
+                        <p className="text-sm leading-snug text-[#ECE6DA]">{s.text}</p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                          {showSpoilers ? (
+                            <>
+                              <span
+                                className={`rounded-full px-2 py-0.5 font-medium ${
+                                  item.isReal
+                                    ? "bg-emerald-500/15 text-emerald-300"
+                                    : "bg-[#D4AF37]/15 text-[#F1D37B]"
+                                }`}
+                              >
+                                {item.isReal ? t("common.realReligion") : t("common.invented")}
+                              </span>
+                              <span className="text-[#9D978C]">{s.source}</span>
+                            </>
+                          ) : (
+                            <span className="text-[#78736A] italic">{t("curator.answerHidden")}</span>
+                          )}
+                          {item.isCustom && (
+                            <span className="rounded-full border border-[#D4AF37]/30 px-2 py-0.5 text-[#D4AF37]">
+                              {t("curator.custom")}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => onDeleteStatement(item.id)}
+                        disabled={statements.length <= 1}
+                        className="shrink-0 rounded-lg p-1.5 text-[#78736A] transition hover:bg-rose-500/15 hover:text-rose-400 disabled:opacity-30"
+                        title={t("curator.removeStatement")}
+                        aria-label={t("curator.removeStatement")}
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

@@ -9,6 +9,8 @@ import {
   Flag,
 } from "lucide-react";
 import { Statement, AnswerRecord } from "../types/game";
+import { getLocalizedStatement } from "../i18n";
+import { useI18n } from "../i18n/LanguageProvider";
 import { CardCorners, GoldDivider } from "./Ornaments";
 
 interface GameViewProps {
@@ -34,6 +36,7 @@ export const GameView: React.FC<GameViewProps> = ({
   onNext,
   onFinishEarly,
 }) => {
+  const { t, locale } = useI18n();
   const statement = roundStatements[currentIndex];
   const totalInRound = roundStatements.length;
   const isLast = currentIndex === totalInRound - 1;
@@ -64,6 +67,9 @@ export const GameView: React.FC<GameViewProps> = ({
   }, [hasAnswered, onGuess, onNext]);
 
   if (!statement) return null;
+
+  // Resolve localized content for the active language (falls back to English).
+  const s = getLocalizedStatement(statement, locale);
 
   const progressPct = ((currentIndex + (hasAnswered ? 1 : 0)) / totalInRound) * 100;
 
@@ -106,20 +112,20 @@ export const GameView: React.FC<GameViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-3">
             <span className="font-display uppercase tracking-[0.2em] text-[#D4AF37]">
-              Claim {currentIndex + 1} <span className="text-[#9D978C]">of {totalInRound}</span>
+              {t("game.claimOf", { current: currentIndex + 1, total: totalInRound })}
             </span>
 
             {streak >= 2 && (
               <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#F1D37B]">
                 <Flame className="h-3 w-3 text-[#D4AF37]" />
-                {streak} Streak
+                {t("game.streak", { count: streak })}
               </span>
             )}
           </div>
 
           <div className="flex items-center gap-3">
             <span className="text-[#9D978C]">
-              Round Score:{" "}
+              {t("game.roundScore")}{" "}
               <strong className="tabular-nums text-[#F5F0E6]">
                 {roundScore} / {answeredCount}
               </strong>
@@ -130,10 +136,10 @@ export const GameView: React.FC<GameViewProps> = ({
                 type="button"
                 onClick={onFinishEarly}
                 className="inline-flex items-center gap-1 rounded-md border border-[#D4AF37]/20 px-2 py-0.5 text-[11px] text-[#9D978C] transition hover:border-[#D4AF37]/50 hover:text-[#F1D37B]"
-                title="End this round early and view your score & recap"
+                title={t("game.endEarlyTitle")}
               >
                 <Flag className="h-3 w-3" />
-                End Early
+                {t("game.endEarly")}
               </button>
             )}
           </div>
@@ -158,7 +164,7 @@ export const GameView: React.FC<GameViewProps> = ({
         {/* Subtle Roman/Seal Eyebrow */}
         <div className="mb-4 flex items-center justify-center gap-2">
           <span className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#D4AF37]/80">
-            Examine the Statement
+            {t("game.examine")}
           </span>
         </div>
 
@@ -171,7 +177,7 @@ export const GameView: React.FC<GameViewProps> = ({
             “
           </span>
           <p className="font-serif-quote -mt-2 text-2xl leading-snug font-medium text-[#F5F0E6] sm:text-[1.85rem] sm:leading-[1.38]">
-            {statement.text}
+            {s.text}
           </p>
         </blockquote>
 
@@ -183,7 +189,7 @@ export const GameView: React.FC<GameViewProps> = ({
             type="button"
             disabled={hasAnswered}
             onClick={() => onGuess(true)}
-            className={`group relative flex items-center justify-between rounded-xl border px-5 py-4 text-left transition-all duration-200 disabled:cursor-default ${getOptionStyle(
+            className={`group relative flex items-center justify-between rounded-xl border px-5 py-4 text-start transition-all duration-200 disabled:cursor-default ${getOptionStyle(
               true
             )}`}
           >
@@ -201,9 +207,9 @@ export const GameView: React.FC<GameViewProps> = ({
               </div>
               <div>
                 <span className="font-display block text-sm font-semibold tracking-[0.12em]">
-                  REAL RELIGION
+                  {t("game.realReligionLabel")}
                 </span>
-                <span className="text-xs text-[#9D978C]">Authentic tenet or rite</span>
+                <span className="text-xs text-[#9D978C]">{t("game.realReligionSub")}</span>
               </div>
             </div>
 
@@ -224,7 +230,7 @@ export const GameView: React.FC<GameViewProps> = ({
             type="button"
             disabled={hasAnswered}
             onClick={() => onGuess(false)}
-            className={`group relative flex items-center justify-between rounded-xl border px-5 py-4 text-left transition-all duration-200 disabled:cursor-default ${getOptionStyle(
+            className={`group relative flex items-center justify-between rounded-xl border px-5 py-4 text-start transition-all duration-200 disabled:cursor-default ${getOptionStyle(
               false
             )}`}
           >
@@ -242,9 +248,9 @@ export const GameView: React.FC<GameViewProps> = ({
               </div>
               <div>
                 <span className="font-display block text-sm font-semibold tracking-[0.12em]">
-                  INVENTED
+                  {t("game.inventedLabel")}
                 </span>
-                <span className="text-xs text-[#9D978C]">Fabricated apocrypha</span>
+                <span className="text-xs text-[#9D978C]">{t("game.inventedSub")}</span>
               </div>
             </div>
 
@@ -283,22 +289,22 @@ export const GameView: React.FC<GameViewProps> = ({
                     currentAnswer.isCorrect ? "text-emerald-300" : "text-rose-300"
                   }`}
                 >
-                  {currentAnswer.isCorrect ? "Correct" : "Incorrect"} —{" "}
-                  {statement.isReal ? "Real Religion" : "Invented"}
+                  {currentAnswer.isCorrect ? t("common.correct") : t("common.incorrect")} —{" "}
+                  {statement.isReal ? t("game.verdictReal") : t("game.verdictInvented")}
                 </span>
               </div>
 
               <span className="rounded-full border border-[#D4AF37]/30 bg-[#0D0D12]/80 px-3 py-0.5 text-xs font-medium text-[#F1D37B]">
-                {statement.source}
+                {s.source}
               </span>
             </div>
 
             <p className="mt-1.5 text-[11px] uppercase tracking-[0.16em] text-[#9D978C]">
-              {statement.eraOrRegion}
+              {s.eraOrRegion}
             </p>
 
             <p className="mt-3 text-sm leading-relaxed text-[#E3DDD1]">
-              {statement.originDetail}
+              {s.originDetail}
             </p>
 
             <div className="mt-5 flex justify-end">
@@ -307,8 +313,8 @@ export const GameView: React.FC<GameViewProps> = ({
                 onClick={onNext}
                 className="btn-gold inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold tracking-wide"
               >
-                <span>{isLast ? "View Score & Origin Recap" : "Next Statement"}</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>{isLast ? t("game.viewRecap") : t("game.nextStatement")}</span>
+                <ArrowRight className="rtl-flip h-4 w-4" />
               </button>
             </div>
           </div>
@@ -318,8 +324,8 @@ export const GameView: React.FC<GameViewProps> = ({
       {/* Subtle Desktop Shortcut Hint */}
       <p className="mt-4 hidden text-center text-xs text-[#6E6A63] sm:block">
         {!hasAnswered
-          ? "Shortcuts: Press 1 (or R) for Real Religion • Press 2 (or I) for Invented"
-          : "Press Enter or Space to continue"}
+          ? t("game.shortcutGuess")
+          : t("game.shortcutContinue")}
       </p>
     </main>
   );

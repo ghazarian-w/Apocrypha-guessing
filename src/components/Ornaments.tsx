@@ -50,16 +50,16 @@ export const CardCorners: React.FC<{ accent?: "gold" | "emerald" | "crimson" }> 
   return (
     <>
       <span
-        className={`pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t border-l transition-colors duration-300 ${colorClass}`}
+        className={`card-corner card-corner-top-start pointer-events-none transition-colors duration-300 ${colorClass}`}
       />
       <span
-        className={`pointer-events-none absolute top-3 right-3 w-3.5 h-3.5 border-t border-r transition-colors duration-300 ${colorClass}`}
+        className={`card-corner card-corner-top-end pointer-events-none transition-colors duration-300 ${colorClass}`}
       />
       <span
-        className={`pointer-events-none absolute bottom-3 left-3 w-3.5 h-3.5 border-b border-l transition-colors duration-300 ${colorClass}`}
+        className={`card-corner card-corner-bottom-start pointer-events-none transition-colors duration-300 ${colorClass}`}
       />
       <span
-        className={`pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b border-r transition-colors duration-300 ${colorClass}`}
+        className={`card-corner card-corner-bottom-end pointer-events-none transition-colors duration-300 ${colorClass}`}
       />
     </>
   );
