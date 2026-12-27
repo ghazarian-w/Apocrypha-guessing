@@ -33,9 +33,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
     // Keep the URL shareable: ?lang= reflects the active language so a copied
     // link opens in the same language and uses the same implementation.
-    const url = new URL(window.location.href);
-    url.searchParams.set("lang", next);
-    window.history.replaceState({}, "", url.toString());
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", next);
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      /* ignore history errors (e.g. sandboxed iframes or file:// origins) */
+    }
   }, []);
 
   // Reflect the active locale on <html> (lang + direction) and metadata.
@@ -66,6 +70,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function EnsureLanguageProvider({ children }: { children: ReactNode }) {
+  const ctx = useContext(I18nContext);
+  if (ctx) {
+    return <>{children}</>;
+  }
+  return <LanguageProvider>{children}</LanguageProvider>;
 }
 
 export function useI18n(): I18nContextValue {

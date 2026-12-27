@@ -149,6 +149,12 @@ export const en: TranslationDict = {
     custom: `Custom`,
     restoreDefault: `Restore Default {count}`,
     removeStatement: `Remove statement from deck`,
+    defaultRealSource: `Real Religious Tradition`,
+    defaultInventedSource: `Creator's Invention`,
+    defaultRealEra: `Custom Entry`,
+    defaultInventedEra: `Original Apocrypha`,
+    defaultRealDetail: `Added to the deck as an authentic religious belief or practice.`,
+    defaultInventedDetail: `Invented specifically by the creator for this guessing game.`,
   },
   contact: {
     title: `Send Feedback`,

@@ -149,6 +149,12 @@ export const fr: TranslationDict = {
     custom: `Personnalisé`,
     restoreDefault: `Restaurer les {count} par défaut`,
     removeStatement: `Retirer l'énoncé du paquet`,
+    defaultRealSource: `Tradition religieuse réelle`,
+    defaultInventedSource: `Invention du créateur`,
+    defaultRealEra: `Entrée personnalisée`,
+    defaultInventedEra: `Apocryphe original`,
+    defaultRealDetail: `Ajouté au paquet comme croyance ou pratique religieuse authentique.`,
+    defaultInventedDetail: `Inventé spécialement par le créateur pour ce jeu de devinettes.`,
   },
   contact: {
     title: `Envoyer un retour`,

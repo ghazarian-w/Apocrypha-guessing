@@ -45,7 +45,14 @@ export const GameView: React.FC<GameViewProps> = ({
   // Keyboard shortcuts for snappy play
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+      if (e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+      }
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
         return;
       }
       if (!hasAnswered) {
