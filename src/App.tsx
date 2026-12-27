@@ -8,6 +8,7 @@ import { GameView } from "./components/GameView";
 import { RecapView } from "./components/RecapView";
 import { DeckCuratorModal } from "./components/DeckCuratorModal";
 import { ContactModal } from "./components/ContactModal";
+import { EnsureLanguageProvider } from "./i18n/LanguageProvider";
 
 const DECK_STORAGE_KEY = "apocrypha_deck_v1";
 const SESSION_STORAGE_KEY = "apocrypha_session_v1";
@@ -20,13 +21,41 @@ interface PersistedSession {
   bestStreak: number;
 }
 
+function isValidStatement(item: unknown): item is Statement {
+  if (!item || typeof item !== "object") return false;
+  const s = item as Partial<Statement>;
+  return (
+    typeof s.id === "string" &&
+    s.id.length > 0 &&
+    typeof s.text === "string" &&
+    typeof s.isReal === "boolean" &&
+    typeof s.source === "string" &&
+    typeof s.eraOrRegion === "string" &&
+    typeof s.originDetail === "string"
+  );
+}
+
+function isValidAnswerRecord(item: unknown): item is AnswerRecord {
+  if (!item || typeof item !== "object") return false;
+  const r = item as Partial<AnswerRecord>;
+  return (
+    isValidStatement(r.statement) &&
+    typeof r.guessedReal === "boolean" &&
+    typeof r.isCorrect === "boolean" &&
+    typeof r.roundNumber === "number"
+  );
+}
+
 function loadDeck(): Statement[] {
   try {
     const raw = localStorage.getItem(DECK_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length > 0) {
-        return parsed;
+      if (Array.isArray(parsed)) {
+        const valid = parsed.filter(isValidStatement);
+        if (valid.length > 0) {
+          return valid;
+        }
       }
     }
   } catch {
@@ -42,8 +71,8 @@ function loadSession(): PersistedSession {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.seenIds) && Array.isArray(parsed.sessionAnswers)) {
         return {
-          seenIds: parsed.seenIds,
-          sessionAnswers: parsed.sessionAnswers,
+          seenIds: parsed.seenIds.filter((id: unknown): id is string => typeof id === "string"),
+          sessionAnswers: parsed.sessionAnswers.filter(isValidAnswerRecord),
           roundNumber: typeof parsed.roundNumber === "number" ? parsed.roundNumber : 0,
           bestStreak: typeof parsed.bestStreak === "number" ? parsed.bestStreak : 0,
         };
@@ -60,7 +89,7 @@ function loadSession(): PersistedSession {
   };
 }
 
-export function App() {
+function AppContent() {
   const [statements, setStatements] = useState<Statement[]>(() => loadDeck());
   const initialSession = useMemo(() => loadSession(), []);
 
@@ -188,11 +217,9 @@ export function App() {
     setSeenIds((prev) => (prev.includes(activeStatement.id) ? prev : [...prev, activeStatement.id]));
 
     if (isCorrect) {
-      setStreak((prev) => {
-        const next = prev + 1;
-        setBestStreak((best) => Math.max(best, next));
-        return next;
-      });
+      const nextStreak = streak + 1;
+      setStreak(nextStreak);
+      setBestStreak((best) => Math.max(best, nextStreak));
     } else {
       setStreak(0);
     }
@@ -222,6 +249,7 @@ export function App() {
   };
 
   const handleDeleteStatement = (id: string) => {
+    if (statements.length <= 1) return;
     setStatements((prev) => {
       if (prev.length <= 1) return prev;
       return prev.filter((s) => s.id !== id);
@@ -241,6 +269,10 @@ export function App() {
     setSeenIds([]);
     setSessionAnswers([]);
     setRoundAnswers([]);
+    setRoundStatements([]);
+    setCurrentIndex(0);
+    setCurrentAnswer(null);
+    setStreak(0);
     setRoundNumber(0);
     setBestStreak(0);
     setPhase("landing");
@@ -321,6 +353,14 @@ export function App() {
         onClose={() => setIsContactOpen(false)}
       />
     </div>
+  );
+}
+
+export function App() {
+  return (
+    <EnsureLanguageProvider>
+      <AppContent />
+    </EnsureLanguageProvider>
   );
 }
 

@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollText, RotateCcw, Mail, Globe } from "lucide-react";
+import { ScrollText, RotateCcw, Mail, Globe, ChevronDown } from "lucide-react";
 import { CrestEmblem } from "./Ornaments";
 import { GamePhase } from "../types/game";
 import { useI18n } from "../i18n/LanguageProvider";
@@ -96,14 +96,19 @@ export const Header: React.FC<HeaderProps> = ({
               value={locale}
               onChange={(e) => setLocale(e.target.value)}
               aria-label={t("header.language")}
-              className="appearance-none rounded-full border border-[#D4AF37]/25 bg-[#14141A] py-1.5 pe-3 ps-8 text-xs text-[#F5F0E6] transition hover:border-[#D4AF37]/60 focus:border-[#D4AF37] focus:outline-none"
+              className="cursor-pointer appearance-none rounded-full border border-[#D4AF37]/25 bg-[#14141A] py-1.5 pe-7 ps-8 text-xs text-[#F5F0E6] transition hover:border-[#D4AF37]/60 focus:border-[#D4AF37] focus:outline-none"
             >
               {locales.map((l) => (
-                <option key={l.code} value={l.code}>
+                <option
+                  key={l.code}
+                  value={l.code}
+                  className="bg-[#14141A] text-[#F5F0E6]"
+                >
                   {l.label}
                 </option>
               ))}
             </select>
+            <ChevronDown className="pointer-events-none absolute end-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-[#9D978C]" />
           </div>
 
           <button

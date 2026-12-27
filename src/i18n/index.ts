@@ -63,6 +63,19 @@ export function translate(
 // ---- Language detection ---------------------------------------------------
 export const LOCALE_STORAGE_KEY = "apocrypha_locale_v1";
 
+function normalizeSupportedLocale(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (!normalized) return null;
+
+  const exact = SUPPORTED_LOCALES.find((l) => l.code.toLowerCase() === normalized);
+  if (exact) return exact.code;
+
+  const base = normalized.split(/[-_]/)[0];
+  const match = SUPPORTED_LOCALES.find((l) => l.code.toLowerCase() === base);
+  return match ? match.code : null;
+}
+
 /**
  * Resolve the initial locale using this precedence:
  *   1. `?lang=` URL parameter (shareable, deep-linkable)
@@ -73,22 +86,26 @@ export const LOCALE_STORAGE_KEY = "apocrypha_locale_v1";
 export function resolveInitialLocale(): string {
   if (typeof window === "undefined") return DEFAULT_LOCALE;
 
-  const fromUrl = new URLSearchParams(window.location.search).get("lang");
-  if (fromUrl && SUPPORTED_LOCALES.some((l) => l.code === fromUrl)) {
+  const fromUrl = normalizeSupportedLocale(
+    new URLSearchParams(window.location.search).get("lang")
+  );
+  if (fromUrl) {
     return fromUrl;
   }
 
   try {
-    const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (stored && SUPPORTED_LOCALES.some((l) => l.code === stored)) {
+    const stored = normalizeSupportedLocale(
+      window.localStorage.getItem(LOCALE_STORAGE_KEY)
+    );
+    if (stored) {
       return stored;
     }
   } catch {
     /* ignore storage errors */
   }
 
-  const nav = window.navigator.language?.slice(0, 2);
-  if (nav && SUPPORTED_LOCALES.some((l) => l.code === nav)) {
+  const nav = normalizeSupportedLocale(window.navigator.language);
+  if (nav) {
     return nav;
   }
 
@@ -115,15 +132,24 @@ export function getLocalizedStatement(
     };
   }
 
-  // Custom statements keep their user-supplied English content. Bundled
-  // statements use the locale dictionary, with explicit per-statement
-  // overrides taking precedence when present.
+  // Custom statements keep their user-supplied content. Bundled statements use
+  // the locale dictionary, with explicit per-statement overrides taking
+  // precedence when present.
   const bundledOverride = stmt.isCustom
     ? undefined
     : statementDictionaries[locale]?.[stmt.id];
   const explicitOverride = stmt.translations?.[locale];
-  const field = <K extends keyof StatementTranslation>(key: K) =>
-    explicitOverride?.[key] ?? bundledOverride?.[key] ?? stmt[key];
+  const field = <K extends keyof StatementTranslation>(key: K): string => {
+    const explicit = explicitOverride?.[key];
+    if (typeof explicit === "string" && explicit.trim().length > 0) {
+      return explicit;
+    }
+    const bundled = bundledOverride?.[key];
+    if (typeof bundled === "string" && bundled.trim().length > 0) {
+      return bundled;
+    }
+    return stmt[key];
+  };
 
   return {
     text: field("text"),

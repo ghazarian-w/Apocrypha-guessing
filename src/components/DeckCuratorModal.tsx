@@ -47,13 +47,15 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
       id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
       text: trimmedText,
       isReal,
-      source: source.trim() || (isReal ? "Real Religious Tradition" : "Creator's Invention"),
-      eraOrRegion: eraOrRegion.trim() || (isReal ? "Custom Entry" : "Original Apocrypha"),
+      source:
+        source.trim() ||
+        (isReal ? t("curator.defaultRealSource") : t("curator.defaultInventedSource")),
+      eraOrRegion:
+        eraOrRegion.trim() ||
+        (isReal ? t("curator.defaultRealEra") : t("curator.defaultInventedEra")),
       originDetail:
         originDetail.trim() ||
-        (isReal
-          ? "Added to the deck as an authentic religious belief or practice."
-          : "Invented specifically by the creator for this guessing game."),
+        (isReal ? t("curator.defaultRealDetail") : t("curator.defaultInventedDetail")),
       isCustom: true,
     };
 
