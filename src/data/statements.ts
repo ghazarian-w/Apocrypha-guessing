@@ -3453,4 +3453,158 @@ export const DEFAULT_STATEMENTS: Statement[] = [
     originDetail:
       "Fabricated for this game. Plays on real Books of Life and undersea underworlds, giving them an invented 'backup copy' twist and a shoreline naming rite.",
   },
+  // --- ADDITIONAL ISLAMIC TRADITIONS & FICTIONAL RELIGIONS (BRINGING DECK TO 200 REAL / 200 INVENTED) ---
+  {
+    id: "real-islam-dajjal",
+    text: "Near the end of time, a one-eyed deceiver bearing the word 'disbeliever' written between his eyes will sweep across the earth performing false wonders, carrying both a garden and a fire—yet those cast into his fire will find cool water, while his garden will turn out to be torment.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "7th-Century Arabia • Sahih al-Bukhari & Sahih Muslim",
+    originDetail:
+      "Known as al-Masih ad-Dajjal ('the Deceiving Messiah') in classical Islamic eschatology, Sahih Muslim (2933) and Sahih al-Bukhari (7127) describe him as blind in one eye with the Arabic letters k-f-r ('disbeliever') legible on his forehead to every believer. His illusion reverses paradise and fire before he is ultimately defeated by the returning Jesus (Isa).",
+  },
+  {
+    id: "real-islam-punishment-grave",
+    text: "Shortly after burial, two dark-complexioned angels with blue eyes sit the deceased upright inside the tomb to pose three questions about faith and leadership; depending on the answers, the grave either expands comfortably or closes inward in ongoing torment until the final Day of Judgment.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Classical Sunni & Shia Theology • Hadith Literature",
+    originDetail:
+      "Referred to as Adhab al-Qabr ('the Punishment of the Grave'), classical traditions such as Jami' at-Tirmidhi (1071) name the questioning angels Munkar and Nakir. They ask the deceased who their Lord is, what their religion is, and who their prophet is, determining the soul's intermediate state (Barzakh) before the Resurrection.",
+  },
+  {
+    id: "real-islam-nikah-halala",
+    text: "Under sacred marital law, once a couple has divorced three irrevocable times, they are forbidden from remarrying each other unless the former wife first marries a different man, consummates that second union, and is then independently divorced or widowed.",
+    isReal: true,
+    source: "Islamic Jurisprudence (Fiqh)",
+    eraOrRegion: "Qur'an 2:230 & Classical Legal Schools",
+    originDetail:
+      "Known as the rule of intervening marriage (and in South Asian usage, Nikah Halala), it derives from Qur'an 2:230, originally intended to discourage hasty divorce. Classical jurisprudence requires the second marriage to be genuine and consummated; deliberately pre-arranged 'halala' marriages performed merely as a loophole are condemned in hadith and rejected by most classical legal schools.",
+  },
+  {
+    id: "real-islam-buraq-night-journey",
+    text: "In a single night, the founder rode a miraculous white winged steed—smaller than a mule yet larger than a donkey—across the earth and up through seven stacked heavens, eventually negotiating humanity's required daily prayers down from fifty to five at the urging of an earlier prophet.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 17:1 • Sahih al-Bukhari 3887 & Sahih Muslim 162",
+    originDetail:
+      "Commemorated as al-Isra' wal-Mi'raj ('the Night Journey and Ascension'), the steed Buraq carried the Prophet Muhammad from Mecca to Jerusalem and then through the seven heavens. After initially receiving a mandate of fifty daily prayers, he returned repeatedly at the advice of Musa (Moses) until the obligation was reduced to five daily prayers carrying the reward of fifty.",
+  },
+  {
+    id: "real-islam-trumpet-israfil",
+    text: "A towering angel stands perpetually ready with a cosmic horn raised to his lips, eyes fixed upward awaiting a single divine command to blow twice—the first blast extinguishing all life throughout creation, and the second summoning every soul back from the grave for judgment.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 39:68 & Classical Eschatology",
+    originDetail:
+      "In Qur'an 39:68 and traditions such as Jami' at-Tirmidhi (2431), the archangel Israfil (traditionally associated with Raphael) holds the Sur (Trumpet) poised at his mouth from the time he was created, leaning forward in constant anticipation of the command to initiate the end of the world and the subsequent resurrection.",
+  },
+  {
+    id: "real-islam-gog-magog-wall",
+    text: "Two vast hidden nations are trapped behind an enormous barrier of iron and molten copper built between two mountains; each day they chip away until they nearly pierce it and break off for the night, only to find it restored by morning—until the final age when they remember to add 'God willing' before resting.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 18:93–98 & Sunan Ibn Majah 4080",
+    originDetail:
+      "Known as Ya'juj and Ma'juj (Gog and Magog), the Qur'an describes the ruler Dhu al-Qarnayn sealing them behind a metal wall. Hadith traditions such as Sunan Ibn Majah (4080) add that they dig at the barrier daily, saying 'we will break through tomorrow' until the end times when one says 'if God wills,' allowing them to emerge.",
+  },
+  {
+    id: "real-islam-seven-earths",
+    text: "Just as seven concentric heavens arch above humanity, there are seven corresponding stacked earths beneath the surface, through all of which the divine decree continuously descends.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 65:12 & Classical Tafsir",
+    originDetail:
+      "Surah at-Talaq (65:12) states that God created 'seven heavens, and of the earth, the like of them.' Classical commentators and traditions such as Sahih al-Bukhari (2452) elaborated this into a layered cosmology of seven earths arranged vertically beneath the world humanity inhabits.",
+  },
+  {
+    id: "real-islam-preserved-tablet",
+    text: "The very first thing the Supreme God created was not light, land, or water, but a cosmic writing pen, immediately commanded to record every single event that would ever happen until the end of time onto a guarded heavenly tablet.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 85:21–22 • Sunan Abi Dawud 4700",
+    originDetail:
+      "Known as al-Qalam ('the Pen') and al-Lawh al-Mahfuz ('the Preserved Tablet'), hadith collections including Sunan Abi Dawud (4700) and Jami' at-Tirmidhi (2155) state that the Pen was created first and inscribed the decree of all creation fifty thousand years before the heavens and earth were fashioned (Sahih Muslim 2653).",
+  },
+  {
+    id: "real-islam-black-stone",
+    text: "A dark sacred stone set into the corner of the central sanctuary is held to have originally descended from paradise whiter than milk, only turning black over the centuries by absorbing the sins of the humans who touched it.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Mecca • Jami' at-Tirmidhi 877",
+    originDetail:
+      "Called al-Hajar al-Aswad ('the Black Stone'), it is mounted in the eastern corner of the Kaaba in Mecca. A tradition recorded in Jami' at-Tirmidhi (877) states that it descended from Paradise whiter than milk and was gradually darkened by the sins of the children of Adam.",
+  },
+  {
+    id: "real-islam-rooster-angels",
+    text: "When a rooster crows, it is reacting to the sight of an angel passing nearby—prompting listeners to ask for divine favor—whereas a donkey's bray warns that the animal has just spotted an unseen evil spirit.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "7th-Century Arabia • Sahih al-Bukhari 3303",
+    originDetail:
+      "Preserved in both Sahih al-Bukhari (3303) and Sahih Muslim (2729), the tradition instructs listeners: 'When you hear the crowing of a rooster, ask Allah for His bounty, for it has seen an angel; and when you hear the braying of a donkey, seek refuge in Allah from Shaytan, for it has seen a devil.'",
+  },
+  {
+    id: "real-islam-seven-sleepers",
+    text: "A small band of devout youths fleeing religious persecution hid inside a hillside cave with their dog and were cast into a miraculous sleep lasting over three centuries, turning gently as the sunlight moved so their bodies would not decay, before waking to discover their old coins belonged to a vanished era.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 18:9–25 • Surah al-Kahf",
+    originDetail:
+      "Known as Ashab al-Kahf ('the Companions of the Cave'), Surah 18 recounts youths preserved in sleep for 309 years (commonly interpreted as 300 solar / 309 lunar years) alongside their dog stretching its paws at the threshold. The narrative parallels the earlier Christian legend of the Seven Sleepers of Ephesus.",
+  },
+  {
+    id: "real-islam-solomon-ant",
+    text: "An ancient prophet-king could command the very winds to carry him across vast distances, employ invisible fire-born spirits to construct great monuments, and understand the speech of birds and insects—once smiling with amusement when he overheard an ant warning its colony of his approaching army.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 27:16–19 & 34:12–13",
+    originDetail:
+      "In the Qur'an, the prophet-king Sulayman (Solomon) is granted dominion over the wind, the Jinn, and the languages of creatures (mantiq at-tayr). Surah an-Naml (27:18–19) specifically recounts him smiling at a warning spoken by an ant telling others to enter their dwellings lest his troops unknowingly crush them.",
+  },
+  {
+    id: "real-islam-beast-earth",
+    text: "Shortly before the final reckoning, a miraculous speaking creature will emerge directly from beneath the earth itself to address humanity aloud, declaring that people had lost genuine conviction in the signs revealed to them.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 27:82 & Classical Eschatology",
+    originDetail:
+      "Called Dabbat al-Ard ('the Beast of the Earth'), this eschatological sign is mentioned in Surah an-Naml (27:82). Classical commentators portray it as a wondrous creature appearing among the major signs of the Hour, speaking to humanity and distinguishing true believers from disbelievers.",
+  },
+  {
+    id: "real-islam-lote-tree",
+    text: "At the uttermost boundary of the highest heaven rises a colossal radiant tree whose leaves are as broad as elephant ears and whose fruits resemble giant clay vessels—marking a cosmic frontier beyond which even angels are forbidden to pass.",
+    isReal: true,
+    source: "Islamic Tradition",
+    eraOrRegion: "Qur'an 53:13–18 • Sahih al-Bukhari 3887",
+    originDetail:
+      "Known as Sidrat al-Muntaha ('the Lote Tree of the Utmost Boundary'), Surah an-Najm (53:14) places it near the Garden of Refuge. Hadith accounts of the Night Journey (Sahih al-Bukhari 3887; Sahih Muslim 162) describe its fruits as large as the clay jars of Hajar and its leaves as vast as the ears of elephants, shrouded in indescribable radiance.",
+  },
+  {
+    id: "fic-asimov-galactic-spirit",
+    text: "An influential interstellar priesthood maintains nuclear power reactors and healing machines as sacred mysteries—reciting technical operating sequences like liturgical chants while wearing luminous robes—and teaches that anyone tampering with the blessed devices commits grave heresy.",
+    isReal: false,
+    source: "Foundation (Isaac Asimov)",
+    eraOrRegion: "Science Fiction • 1951",
+    originDetail:
+      "Fictional religion from Isaac Asimov's 'Foundation' (specifically the story 'The Mayors'). The Foundation disguises its superior nuclear technology as the 'Church of the Galactic Spirit' (Scientism) so neighboring kingdoms rely on Foundation-trained priests for power without understanding the underlying physics.",
+  },
+  {
+    id: "fic-starwars-bomarr-monks",
+    text: "An austere monastic order teaches that enlightenment requires severing oneself entirely from physical sensation; once a monk reaches sufficient spiritual mastery, their living brain is surgically removed and placed in a nutrient-filled glass jar carried about on spider-like mechanical legs.",
+    isReal: false,
+    source: "Star Wars (George Lucas / Expanded Lore)",
+    eraOrRegion: "Science Fantasy • Return of the Jedi (1983)",
+    originDetail:
+      "Fictional order known as the B'omarr Monks from 'Star Wars: Return of the Jedi' (where their roaming brain-walkers appear in the corridors of Jabba's palace, originally built as a B'omarr monastery). By discarding their bodies, the monks believed they could focus purely on higher contemplation.",
+  },
+  {
+    id: "fic-hyperion-cruciform",
+    text: "A secluded congregation lives with small cross-shaped organisms permanently fused into their chests; whenever a member dies, the parasite painfully resurrects the body within days, gradually erasing individual memories and desires until everyone shares the same quiet, uniform devotion.",
+    isReal: false,
+    source: "Hyperion (Dan Simmons)",
+    eraOrRegion: "Science Fiction • 1989",
+    originDetail:
+      "Fictional belief and biological phenomenon from Dan Simmons' novel 'Hyperion' (the Priest's Tale). The isolated Bikura tribe carries symbiotic parasites called Cruciforms that grant endless physical resurrection at the cost of steadily degrading identity, intellect, and individuality.",
+  },
 ];
