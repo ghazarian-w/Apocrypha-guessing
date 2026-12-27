@@ -31,7 +31,7 @@ export const fr: TranslationDict = {
   },
   landing: {
     tagline: `Un jeu de vérité sacrée & de fabrication`,
-    subtitle: `Vraie religion — ou pure invention ?`,
+    subtitle: `Vraie croyance — ou invention ?`,
     premise: `Lisez une courte description de dogmes, croyances et rituels mystérieux. Décidez lesquels appartiennent à de vraies religions du monde et lesquels ont été inventés de toutes pièces. Les énoncés sont tirés au sort et ne se répètent pas pendant votre session.`,
     archiveTitle: `Archive de la session active`,
     examined: `{seen} sur {total} examinés`,
