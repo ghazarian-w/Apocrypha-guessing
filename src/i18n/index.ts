@@ -3,6 +3,7 @@ import type { TranslationDict } from "./types";
 import type { Statement, StatementTranslation } from "../types/game";
 import { en } from "./locales/en";
 import { fr } from "./locales/fr";
+import { frStatements } from "./locales/fr-statements";
 
 // ---- Dictionary registry -------------------------------------------------
 // English is the canonical fallback and is always present.
@@ -11,6 +12,12 @@ const dictionaries: Record<string, TranslationDict> = { en };
 // Register every bundled locale here. Adding a new language = drop a file in
 // ./locales, import it, and add one line below. No other code changes needed.
 dictionaries.fr = fr;
+
+// Statement content lives separately from the UI dictionary. Keep a per-locale
+// registry so additional languages can be added without touching game logic.
+const statementDictionaries: Record<string, Record<string, StatementTranslation>> = {
+  fr: frStatements,
+};
 
 export function getDictionary(code: string): TranslationDict {
   return dictionaries[code] ?? dictionaries[DEFAULT_LOCALE];
@@ -99,11 +106,29 @@ export function getLocalizedStatement(
   stmt: Statement,
   locale: string
 ): Required<StatementTranslation> {
-  const override = locale === DEFAULT_LOCALE ? undefined : stmt.translations?.[locale];
+  if (locale === DEFAULT_LOCALE) {
+    return {
+      text: stmt.text,
+      source: stmt.source,
+      eraOrRegion: stmt.eraOrRegion,
+      originDetail: stmt.originDetail,
+    };
+  }
+
+  // Custom statements keep their user-supplied English content. Bundled
+  // statements use the locale dictionary, with explicit per-statement
+  // overrides taking precedence when present.
+  const bundledOverride = stmt.isCustom
+    ? undefined
+    : statementDictionaries[locale]?.[stmt.id];
+  const explicitOverride = stmt.translations?.[locale];
+  const field = <K extends keyof StatementTranslation>(key: K) =>
+    explicitOverride?.[key] ?? bundledOverride?.[key] ?? stmt[key];
+
   return {
-    text: override?.text ?? stmt.text,
-    source: override?.source ?? stmt.source,
-    eraOrRegion: override?.eraOrRegion ?? stmt.eraOrRegion,
-    originDetail: override?.originDetail ?? stmt.originDetail,
+    text: field("text"),
+    source: field("source"),
+    eraOrRegion: field("eraOrRegion"),
+    originDetail: field("originDetail"),
   };
 }
