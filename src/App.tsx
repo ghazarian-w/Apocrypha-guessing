@@ -7,9 +7,11 @@ import { LandingView } from "./components/LandingView";
 import { GameView } from "./components/GameView";
 import { RecapView } from "./components/RecapView";
 import { DeckCuratorModal } from "./components/DeckCuratorModal";
+import { ContactModal } from "./components/ContactModal";
 
 const DECK_STORAGE_KEY = "apocrypha_deck_v1";
 const SESSION_STORAGE_KEY = "apocrypha_session_v1";
+const CONTACT_EMAIL = "neutral@lvswgh.be";
 
 interface PersistedSession {
   seenIds: string[];
@@ -79,6 +81,7 @@ export function App() {
 
   // Modal state
   const [isCuratorOpen, setIsCuratorOpen] = useState<boolean>(false);
+  const [isContactOpen, setIsContactOpen] = useState<boolean>(false);
 
   // Persist deck to localStorage
   useEffect(() => {
@@ -227,7 +230,14 @@ export function App() {
   };
 
   const handleRestoreDefaults = () => {
-    setStatements(DEFAULT_STATEMENTS);
+    // Restore the full *current* default set automatically, rather than a
+    // hard-coded initial size. Any user-added custom statements still present
+    // in the current set are preserved alongside the defaults.
+    setStatements((prev) => {
+      const defaultIds = new Set(DEFAULT_STATEMENTS.map((s) => s.id));
+      const customs = prev.filter((s) => s.isCustom && !defaultIds.has(s.id));
+      return [...customs, ...DEFAULT_STATEMENTS];
+    });
     setSeenIds([]);
     setSessionAnswers([]);
     setRoundAnswers([]);
@@ -249,6 +259,7 @@ export function App() {
           scrollToTop();
         }}
         onOpenCurator={() => setIsCuratorOpen(true)}
+        onOpenContact={() => setIsContactOpen(true)}
         onResetSession={handleResetSession}
       />
 
@@ -297,10 +308,17 @@ export function App() {
       <DeckCuratorModal
         isOpen={isCuratorOpen}
         statements={statements}
+        defaultCount={DEFAULT_STATEMENTS.length}
         onClose={() => setIsCuratorOpen(false)}
         onAddStatement={handleAddStatement}
         onDeleteStatement={handleDeleteStatement}
         onRestoreDefaults={handleRestoreDefaults}
+      />
+
+      <ContactModal
+        isOpen={isContactOpen}
+        email={CONTACT_EMAIL}
+        onClose={() => setIsContactOpen(false)}
       />
     </div>
   );

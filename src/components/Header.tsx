@@ -1,5 +1,5 @@
 import React from "react";
-import { ScrollText, RotateCcw } from "lucide-react";
+import { ScrollText, RotateCcw, Mail } from "lucide-react";
 import { CrestEmblem } from "./Ornaments";
 import { GamePhase } from "../types/game";
 
@@ -12,6 +12,7 @@ interface HeaderProps {
   onGoHome: () => void;
   onOpenCurator: () => void;
   onResetSession: () => void;
+  onOpenContact: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -23,6 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   onGoHome,
   onOpenCurator,
   onResetSession,
+  onOpenContact,
 }) => {
   return (
     <header className="sticky top-0 z-30 border-b border-[#D4AF37]/15 bg-[#0A0A0D]/85 backdrop-blur-md">
@@ -83,6 +85,16 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="hidden sm:inline">Reset</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={onOpenContact}
+            className="flex items-center gap-1.5 rounded-full border border-[#D4AF37]/30 bg-[#16161D] px-3 py-1.5 text-xs font-medium text-[#E8C96D] transition hover:border-[#D4AF37]/70 hover:bg-[#1E1E28]"
+            title="Send feedback by email"
+          >
+            <Mail className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Feedback</span>
+          </button>
 
           <button
             type="button"

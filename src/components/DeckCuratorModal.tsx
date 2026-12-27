@@ -5,6 +5,7 @@ import { Statement } from "../types/game";
 interface DeckCuratorModalProps {
   isOpen: boolean;
   statements: Statement[];
+  defaultCount: number;
   onClose: () => void;
   onAddStatement: (statement: Statement) => void;
   onDeleteStatement: (id: string) => void;
@@ -14,6 +15,7 @@ interface DeckCuratorModalProps {
 export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
   isOpen,
   statements,
+  defaultCount,
   onClose,
   onAddStatement,
   onDeleteStatement,
@@ -246,7 +248,7 @@ export const DeckCuratorModal: React.FC<DeckCuratorModalProps> = ({
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-1.5 text-xs text-[#9D978C] transition hover:border-[#D4AF37]/40 hover:text-[#F5F0E6]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
-                  Restore Default 40
+                  Restore Default {defaultCount}
                 </button>
               </div>
 
